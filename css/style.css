@@ -23,7 +23,7 @@ body {
   line-height: 1.6;
   position: relative;
   overflow-x: hidden;
-  padding-bottom: 70px;
+  padding-bottom: 80px;
   min-height: 100vh;
 }
 
@@ -309,10 +309,10 @@ button:hover {
   transform: translateY(-2px);
 }
 
-/* ===== МИНИМАЛИСТИЧНЫЙ КИБЕРПАНК ПОДВАЛ ===== */
+/* ===== ФИКСИРОВАННЫЙ КИБЕРПАНК ПОДВАЛ ===== */
 
 footer {
-  position: absolute;
+  position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
@@ -322,10 +322,9 @@ footer {
   padding: 15px 20px;
   text-align: center;
   z-index: 1000;
-  margin-top: 50px;
 }
 
-/* Эффект частиц на фоне */
+/* Эффект частиц на фоне - УБИРАЕМ transform */
 footer::before {
   content: "";
   position: absolute;
@@ -349,15 +348,17 @@ footer::before {
       transparent 0
     );
   background-size: 200px 200px, 150px 150px, 180px 180px;
+  /* УБИРАЕМ transform и rotate - они вращают весь подвал */
   animation: particleFloat 20s infinite linear;
 }
 
+/* ИСПРАВЛЕННАЯ анимация - только движение частиц, без вращения */
 @keyframes particleFloat {
   0% {
-    transform: translateY(0) rotate(0deg);
+    background-position: 0 0, 0 0, 0 0;
   }
   100% {
-    transform: translateY(-100px) rotate(360deg);
+    background-position: 200px 200px, 150px 150px, 180px 180px;
   }
 }
 
@@ -425,7 +426,18 @@ footer::after {
     opacity: 0;
   }
 }
+/* Адаптивность */
+@media (max-width: 768px) {
+  .cyber-copyright {
+    font-size: 0.8em;
+    letter-spacing: 1px;
+    padding: 6px 12px;
+  }
 
+  footer {
+    padding: 10px 15px;
+  }
+}
 /* Эффект при наведении */
 .cyber-copyright:hover {
   transform: translateY(-2px);
@@ -434,6 +446,7 @@ footer::after {
   text-shadow: 0 0 15px var(--neon-blue), 0 0 25px var(--neon-blue),
     0 0 35px var(--neon-blue);
 }
+
 /* Адаптивность */
 @media (max-width: 768px) {
   h1 {
@@ -868,4 +881,250 @@ footer::after {
   margin: 15px 0;
   padding: 20px 25px;
   background: rgba(5, 5, 16, 0.6);
+}
+/* ===== 3D HERO СЕКЦИЯ ===== */
+
+.hero-3d {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0a16 0%, #050510 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 20px;
+}
+
+/* 3D куб на фоне - УБИРАЕМ анимацию из CSS */
+.cube-3d {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotateX(0) rotateY(0);
+  transform-style: preserve-3d;
+  transition: transform 0.1s linear; /* плавное движение */
+}
+
+.cube-side {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border: 2px solid rgba(10, 255, 252, 0.3);
+  background: rgba(10, 255, 252, 0.05);
+  backdrop-filter: blur(5px);
+}
+
+.cube-front {
+  transform: translateZ(150px);
+}
+.cube-back {
+  transform: translateZ(-150px) rotateY(180deg);
+}
+.cube-right {
+  transform: translateX(150px) rotateY(90deg);
+}
+.cube-left {
+  transform: translateX(-150px) rotateY(-90deg);
+}
+.cube-top {
+  transform: translateY(-150px) rotateX(90deg);
+}
+.cube-bottom {
+  transform: translateY(150px) rotateX(-90deg);
+}
+
+/* УБИРАЕМ ключевые кадры анимации - они теперь в JavaScript */
+/* @keyframes rotateCube3D {
+    0% { transform: translate(-50%, -50%) rotateX(0) rotateY(0); }
+    100% { transform: translate(-50%, -50%) rotateX(360deg) rotateY(360deg); }
+} */
+
+/* Остальные стили остаются без изменений */
+.hero-3d-content {
+  position: relative;
+  z-index: 10;
+  max-width: 800px;
+  transform-style: preserve-3d;
+}
+
+.hero-3d-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-shadow: 0 0 20px var(--neon-blue), 0 0 40px var(--neon-blue);
+  background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: titleFloat3D 4s ease-in-out infinite alternate;
+}
+
+@keyframes titleFloat3D {
+  0% {
+    transform: translateZ(0);
+  }
+  100% {
+    transform: translateZ(30px);
+  }
+}
+
+.hero-3d-subtitle {
+  font-size: 1.3rem;
+  margin-bottom: 40px;
+  color: #b8b8b8;
+  text-shadow: 0 0 10px rgba(10, 255, 252, 0.5);
+}
+
+.card-3d {
+  background: rgba(5, 5, 16, 0.8);
+  border: 2px solid var(--neon-blue);
+  border-radius: 15px;
+  padding: 30px;
+  margin: 0 auto;
+  max-width: 500px;
+  transform-style: preserve-3d;
+  transition: all 0.5s ease;
+  box-shadow: 0 10px 30px rgba(10, 255, 252, 0.2);
+}
+
+.card-3d:hover {
+  transform: rotateY(5deg) rotateX(5deg) translateZ(20px);
+  border-color: var(--neon-pink);
+  box-shadow: 0 20px 50px rgba(255, 0, 255, 0.3);
+}
+
+.stats-3d {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 30px;
+  flex-wrap: wrap;
+  gap: 15px;
+  transform-style: preserve-3d;
+}
+
+.stat-3d {
+  text-align: center;
+  padding: 15px;
+  min-width: 100px;
+  background: rgba(10, 10, 22, 0.6);
+  border-radius: 10px;
+  border: 1px solid rgba(10, 255, 252, 0.2);
+  transition: all 0.3s ease;
+  transform-style: preserve-3d;
+}
+
+.stat-3d:hover {
+  transform: translateZ(15px) scale(1.05);
+  border-color: var(--neon-pink);
+}
+
+.stat-3d-number {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--neon-blue);
+  text-shadow: 0 0 10px var(--neon-blue);
+  display: block;
+  transform: translateZ(10px);
+}
+
+.stat-3d-label {
+  color: #b8b8b8;
+  font-size: 0.9rem;
+  margin-top: 5px;
+  transform: translateZ(5px);
+}
+
+.particle-3d {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--neon-blue);
+  border-radius: 50%;
+  animation: particle3DFloat 8s infinite ease-in-out;
+  box-shadow: 0 0 10px var(--neon-blue);
+}
+
+.particle-3d:nth-child(1) {
+  left: 10%;
+  animation-delay: 0s;
+}
+.particle-3d:nth-child(2) {
+  left: 20%;
+  animation-delay: 1s;
+}
+.particle-3d:nth-child(3) {
+  left: 30%;
+  animation-delay: 2s;
+}
+.particle-3d:nth-child(4) {
+  left: 40%;
+  animation-delay: 3s;
+}
+.particle-3d:nth-child(5) {
+  left: 60%;
+  animation-delay: 4s;
+}
+.particle-3d:nth-child(6) {
+  left: 70%;
+  animation-delay: 5s;
+}
+.particle-3d:nth-child(7) {
+  left: 80%;
+  animation-delay: 6s;
+}
+.particle-3d:nth-child(8) {
+  left: 90%;
+  animation-delay: 7s;
+}
+
+@keyframes particle3DFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate3d(0, -100px, 50px) scale(1.5);
+    opacity: 1;
+  }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .hero-3d-title {
+    font-size: 2.5rem;
+  }
+
+  .cube-3d {
+    width: 200px;
+    height: 200px;
+  }
+
+  .cube-side {
+    width: 200px;
+    height: 200px;
+  }
+
+  .cube-front {
+    transform: translateZ(100px);
+  }
+  .cube-back {
+    transform: translateZ(-100px) rotateY(180deg);
+  }
+  .cube-right {
+    transform: translateX(100px) rotateY(90deg);
+  }
+  .cube-left {
+    transform: translateX(-100px) rotateY(-90deg);
+  }
+  .cube-top {
+    transform: translateY(-100px) rotateX(90deg);
+  }
+  .cube-bottom {
+    transform: translateY(100px) rotateX(-90deg);
+  }
 }
