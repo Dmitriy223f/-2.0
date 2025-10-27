@@ -316,74 +316,132 @@ function initCyberQuotes() {
     }, index * 100);
   });
 }
-// === 3D АНИМАЦИИ ДЛЯ HERO СЕКЦИИ ===
-function init3DHero() {
-  const cube3D = document.querySelector(".cube-3d");
-  const card3D = document.querySelector(".card-3d");
+// === КИБЕРПАНК АНИМАЦИИ ДЛЯ HERO СЕКЦИИ ===
 
-  let mouseX = 0;
-  let mouseY = 0;
-  let autoRotationX = 0;
-  let autoRotationY = 0;
-  let isInteracting = false;
+// Главная функция инициализации всех анимаций
+function initCyberAnimation() {
+  // Находим контейнеры для анимаций
+  const dataStream = document.getElementById("dataStream");
+  const matrixRain = document.getElementById("matrixRain");
 
-  // Автоматическое вращение
-  function autoRotate() {
-    if (!isInteracting) {
-      autoRotationX += 0.2;
-      autoRotationY += 0.1;
+  // Проверяем, что элементы существуют
+  if (!dataStream || !matrixRain) return;
+
+  // Очищаем контейнеры перед созданием новых элементов
+  dataStream.innerHTML = "";
+  matrixRain.innerHTML = "";
+
+  // Создаем падающие бинарные данные
+  function createDataStream() {
+    const binaryStrings = ["0101", "1010", "1110", "0001", "1100", "0011"];
+
+    // Создаем 25 элементов с бинарными числами
+    for (let i = 0; i < 25; i++) {
+      const dataBit = document.createElement("div");
+      dataBit.className = "data-bit";
+      dataBit.textContent =
+        binaryStrings[Math.floor(Math.random() * binaryStrings.length)];
+      dataBit.style.left = Math.random() * 100 + "%";
+      dataBit.style.animationDelay = Math.random() * 15 + "s";
+      dataBit.style.animationDuration = 8 + Math.random() * 12 + "s";
+      dataBit.style.fontSize = 10 + Math.random() * 8 + "px";
+      dataBit.style.opacity = "0.7";
+
+      dataStream.appendChild(dataBit);
     }
-
-    // Плавное смешивание автоматического и ручного вращения
-    const targetX = isInteracting ? mouseX * 30 : autoRotationX;
-    const targetY = isInteracting ? mouseY * 30 : autoRotationY;
-
-    cube3D.style.transform = `translate(-50%, -50%) rotateX(${targetY}deg) rotateY(${targetX}deg)`;
-
-    requestAnimationFrame(autoRotate);
   }
 
-  // Интерактивное вращение 3D куба
-  if (cube3D) {
-    document.addEventListener("mousemove", (e) => {
-      mouseX = e.clientX / window.innerWidth - 0.5;
-      mouseY = e.clientY / window.innerHeight - 0.5;
-      isInteracting = true;
+  // Создаем матричный дождь из символов
+  function createMatrixRain() {
+    const matrixChars = "01010101ABCDEFGHIJKLMNOPQRSTUVWXYZ$#@!%^&*()";
 
-      // Сбрасываем таймер при взаимодействии
-      clearTimeout(interactionTimeout);
-      interactionTimeout = setTimeout(() => {
-        isInteracting = false;
-      }, 1000);
-    });
+    // Создаем 40 падающих символов
+    for (let i = 0; i < 40; i++) {
+      const codeChar = document.createElement("div");
+      codeChar.className = "code-char";
+      codeChar.textContent = matrixChars.charAt(
+        Math.floor(Math.random() * matrixChars.length)
+      );
+      codeChar.style.left = Math.random() * 100 + "%";
+      codeChar.style.animationDelay = Math.random() * 5 + "s";
+      codeChar.style.animationDuration = 1.5 + Math.random() * 3 + "s";
+      codeChar.style.fontSize = 14 + Math.random() * 10 + "px";
 
-    let interactionTimeout;
+      // Случайный цвет для символа
+      codeChar.style.color =
+        Math.random() > 0.7
+          ? "var(--neon-pink)"
+          : Math.random() > 0.5
+          ? "var(--neon-purple)"
+          : "var(--neon-blue)";
 
-    // Запускаем автоматическое вращение
-    autoRotate();
+      matrixRain.appendChild(codeChar);
+    }
   }
 
-  // 3D эффект для карточки
+  // Добавляем анимацию при наведении на карточку
+  const card3D = document.querySelector(".card-3d");
   if (card3D) {
-    card3D.addEventListener("mousemove", (e) => {
-      const rect = card3D.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-
-      const rotateY = (x - centerX) / 25;
-      const rotateX = (centerY - y) / 25;
-
-      card3D.style.transform = `rotateY(${rotateY}deg) rotateX(${rotateX}deg) translateZ(20px)`;
+    card3D.addEventListener("mouseenter", () => {
+      card3D.style.transform = "translateY(-10px) scale(1.02)";
+      card3D.style.boxShadow = "0 20px 50px rgba(255, 0, 255, 0.4)";
+      card3D.style.borderColor = "var(--neon-pink)";
     });
 
     card3D.addEventListener("mouseleave", () => {
-      card3D.style.transform = "rotateY(0) rotateX(0) translateZ(0)";
+      card3D.style.transform = "translateY(0) scale(1)";
+      card3D.style.boxShadow = "0 10px 30px rgba(10, 255, 252, 0.2)";
+      card3D.style.borderColor = "var(--neon-blue)";
     });
   }
+
+  // Добавляем анимацию при наведении на элементы статистики
+  const statItems = document.querySelectorAll(".stat-3d");
+  statItems.forEach((stat) => {
+    stat.addEventListener("mouseenter", () => {
+      stat.style.transform = "translateY(-5px) scale(1.05)";
+      stat.style.borderColor = "var(--neon-pink)";
+      stat.style.boxShadow = "0 10px 25px rgba(255, 0, 255, 0.3)";
+    });
+
+    stat.addEventListener("mouseleave", () => {
+      stat.style.transform = "translateY(0) scale(1)";
+      stat.style.borderColor = "rgba(10, 255, 252, 0.2)";
+      stat.style.boxShadow = "none";
+    });
+  });
+
+  // Запускаем создание анимаций
+  createDataStream();
+  createMatrixRain();
+
+  // Обновляем символы в матричном дожде каждые 200ms для живого эффекта
+  setInterval(() => {
+    const chars = matrixRain.querySelectorAll(".code-char");
+    const matrixChars = "01010101ABCDEFGHIJKLMNOPQRSTUVWXYZ$#@!%^&*()";
+
+    chars.forEach((char) => {
+      // С вероятностью 40% меняем символ
+      if (Math.random() > 0.6) {
+        char.textContent = matrixChars.charAt(
+          Math.floor(Math.random() * matrixChars.length)
+        );
+        char.style.color =
+          Math.random() > 0.7
+            ? "var(--neon-pink)"
+            : Math.random() > 0.5
+            ? "var(--neon-purple)"
+            : "var(--neon-blue)";
+      }
+    });
+  }, 200);
 }
+
+// Запускаем анимации когда страница полностью загружена
+document.addEventListener("DOMContentLoaded", initCyberAnimation);
+
+// Резервный запуск через 1 секунду на случай если DOMContentLoaded уже прошел
+setTimeout(initCyberAnimation, 1000);
 
 // ===== ГЛАВНАЯ ФУНКЦИЯ ИНИЦИАЛИЗАЦИИ =====
 // Запускает все скрипты после полной загрузки DOM
@@ -401,7 +459,7 @@ document.addEventListener("DOMContentLoaded", function () {
   addFlickerEffect();
   simulateDataLoad();
   enhanceImageHover();
-  init3DHero();
+  initCyberAnimation();
 
   // Включение звуков и форм
   addSoundEffects();
