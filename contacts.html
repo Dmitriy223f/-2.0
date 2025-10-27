@@ -1,16 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Контакты</title>
+    <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
     <nav>
-      <a href="index.html">Главная</a>| <a href="about.html">О себе</a>|
-      <a href="hobbies.html">Хобби</a>| <a href="gallery.html">Галерея</a>|
-      <a href="contacts.html">Контакты</a>
+      <a href="index.html">Главная</a> 
+      <a href="about.html">О себе</a>
+      <a href="hobbies.html">Хобби</a> 
+      <a href="gallery.html">Галерея</a>
+      <a href="contacts.html" class="active">Контакты</a>
     </nav>
+    <div class="cyber-panel">
+    <div class="cyber-panel-header">ФОРМА СВЯЗИ</div>
+    <div class="cyber-panel-body"></div>
     <form>
       <div>
         <label for="name">Ваше имя:</label>
@@ -32,7 +38,7 @@
         <label for="message">Сообщение:</label>
         <textarea id="message" name="message" rows="5" required></textarea>
       </div>
-      <button type="submit">Отправить</button>
+      <button type="submit" class="cyber-btn">ОТПРАВИТЬ СООБЩЕНИЕ</button>
     </form>
     <h4>Способы связи</h4>
     <ol>
@@ -44,6 +50,13 @@
       <li>Ссылка в вк:https://vk.com/dimonchik45yl</li>
       <li>Телеграмм:@Jewersach</li>
     </ol>
-    <img src="Img4/Карта.png" alt="loading" width="300" height="200" />
+    <img src="image/Img4/Карта.png" alt="loading" width="300" height="200" />
+    <div style="height: 10vh"></div>
+    <footer>
+      <p class="cyber-copyright">
+        © 2025 ДМИТРИЙ КОМОВ | КИБЕРПАНК СИСТЕМА v2.0
+      </p>
+    </footer>
+    <script src="js/script.js"></script>
   </body>
 </html>

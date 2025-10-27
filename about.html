@@ -1,14 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>О себе</title>
+    <title>Обо мне</title>
+    <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
     <nav>
-      <a href="index.html">Главная</a>| <a href="about.html">О себе</a>|
-      <a href="hobbies.html">Хобби</a>| <a href="gallery.html">Галерея</a>|
+      <a href="index.html">Главная</a>
+      <a href="about.html" class="active">О себе</a>
+      <a href="hobbies.html">Хобби</a>
+      <a href="gallery.html">Галерея</a>
       <a href="contacts.html">Контакты</a>
     </nav>
     <h1>О себе</h1>
@@ -28,13 +31,17 @@
       </ul>
     </section>
     <section>
-      <h2>Навыки</h2>
-      <ul>
-        <li>HTML</li>
-        <li>Python</li>
-        <li>Git</li>
-        <li>Английский язык B2</li>
-      </ul>
+      <div class="cyber-card">
+        <div class="cyber-card-header">ТЕХНИЧЕСКИЕ НАВЫКИ</div>
+        <div class="cyber-card-body">
+          <span class="cyber-badge">HTML5</span>
+          <span class="cyber-badge">CSS3</span>
+          <span class="cyber-badge">JavaScript</span>
+          <span class="cyber-badge">Python</span>
+          <span class="cyber-badge">Git</span>
+          <span class="cyber-badge cyber-badge-outline">Английский B2</span>
+        </div>
+      </div>
     </section>
     <section>
       <h2>Достижения</h2>
@@ -66,5 +73,11 @@
         <td>196</td>
       </tr>
     </table>
+    <script src="js/script.js"></script>
+    <footer>
+      <p class="cyber-copyright">
+        © 2025 ДМИТРИЙ КОМОВ | КИБЕРПАНК СИСТЕМА v2.0
+      </p>
+    </footer>
   </body>
 </html>

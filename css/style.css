@@ -1,0 +1,871 @@
+/* Основные цвета киберпанк-палитры */
+:root {
+  --neon-blue: #0ff0fc;
+  --neon-pink: #ff00ff;
+  --neon-purple: #8a2be2;
+  --dark-bg: #0a0a16;
+  --darker-bg: #050510;
+  --grid-color: rgba(10, 255, 252, 0.1);
+  --text-glow: 0 0 10px var(--neon-blue);
+}
+
+/* Сброс стандартных стилей и установка киберпанк-фона */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Courier New", monospace;
+  background-color: var(--dark-bg);
+  color: #fff;
+  line-height: 1.6;
+  position: relative;
+  overflow-x: hidden;
+  padding-bottom: 70px;
+  min-height: 100vh;
+}
+
+/* Эффект сетки на фоне */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 50px 50px;
+  z-index: -1;
+  opacity: 0.3;
+}
+
+/* Стили для заголовков с неоновым свечением */
+h1,
+h2,
+h3,
+h4 {
+  color: var(--neon-blue);
+  text-shadow: var(--text-glow);
+  margin-bottom: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  border-bottom: 2px solid var(--neon-pink);
+  padding-bottom: 10px;
+  display: inline-block;
+}
+
+h2 {
+  font-size: 2rem;
+  border-left: 4px solid var(--neon-purple);
+  padding-left: 15px;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+/* Стили для навигации */
+nav {
+  background-color: rgba(5, 5, 16, 0.9);
+  padding: 15px;
+  margin: 20px 0;
+  border: 1px solid var(--neon-blue);
+  box-shadow: 0 0 15px var(--neon-blue);
+  border-radius: 5px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Эффект сканирующей линии */
+nav::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--neon-pink);
+  animation: scan 3s linear infinite;
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Стили для ссылок навигации */
+nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 15px;
+  margin: 0 5px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+nav a:hover {
+  color: var(--neon-blue);
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 10px var(--neon-blue);
+  text-shadow: var(--text-glow);
+}
+
+nav a.active {
+  color: var(--neon-pink);
+  border-color: var(--neon-pink);
+  box-shadow: 0 0 10px var(--neon-pink);
+  text-shadow: 0 0 10px var(--neon-pink);
+}
+
+/* Стили для основного контента */
+main,
+section {
+  background-color: rgba(10, 10, 22, 0.8);
+  padding: 20px;
+  margin: 20px 0;
+  border: 1px solid var(--neon-purple);
+  border-radius: 5px;
+  box-shadow: 0 0 15px rgba(138, 43, 226, 0.3);
+}
+
+/* Стили для изображений */
+img {
+  border: 1px solid var(--neon-blue);
+  border-radius: 5px;
+  box-shadow: 0 0 10px var(--neon-blue);
+  transition: transform 0.3s ease;
+  max-width: 100%;
+  height: auto;
+}
+
+img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 20px var(--neon-pink);
+}
+
+/* Стили для списков */
+ul,
+ol {
+  list-style: none !important;
+  margin-left: 0 !important;
+  margin-bottom: 15px;
+  padding-left: 0 !important;
+}
+
+li {
+  margin-bottom: 12px;
+  position: relative;
+  padding-left: 30px;
+  line-height: 1.5;
+}
+
+/* Кастомные маркеры для ненумерованных списков */
+ul li::before {
+  content: "▹";
+  color: var(--neon-pink);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: bold;
+  font-size: 1.1em;
+  text-shadow: 0 0 5px var(--neon-pink);
+}
+
+/* Кастомные маркеры для нумерованных списков */
+ol {
+  counter-reset: cyber-counter;
+}
+
+ol li {
+  counter-increment: cyber-counter;
+}
+
+ol li::before {
+  content: "[" counter(cyber-counter) "]";
+  color: var(--neon-blue);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: bold;
+  font-family: "Courier New", monospace;
+  text-shadow: 0 0 5px var(--neon-blue);
+}
+
+/* Дополнительные стили для вложенных списков */
+ul ul,
+ol ol {
+  margin-top: 10px;
+  margin-left: 20px !important;
+}
+
+ul ul li::before {
+  content: "▪";
+  color: var(--neon-purple);
+}
+
+ol ol li::before {
+  content: counter(cyber-counter) ".";
+  color: var(--neon-purple);
+}
+
+/* Стили для таблицы */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  background-color: rgba(5, 5, 16, 0.8);
+  border: 1px solid var(--neon-blue);
+  box-shadow: 0 0 10px var(--neon-blue);
+}
+
+th,
+td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid rgba(10, 255, 252, 0.2);
+}
+
+th {
+  background-color: rgba(10, 255, 252, 0.1);
+  color: var(--neon-blue);
+  text-shadow: var(--text-glow);
+  font-weight: bold;
+}
+
+tr:hover {
+  background-color: rgba(255, 0, 255, 0.1);
+}
+
+/* Стили для формы */
+form {
+  background-color: rgba(5, 5, 16, 0.8);
+  padding: 20px;
+  border: 1px solid var(--neon-purple);
+  border-radius: 5px;
+  box-shadow: 0 0 15px rgba(138, 43, 226, 0.3);
+  margin: 20px 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--neon-blue);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  background-color: rgba(10, 10, 22, 0.9);
+  border: 1px solid var(--neon-blue);
+  border-radius: 3px;
+  color: #fff;
+  font-family: "Courier New", monospace;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--neon-pink);
+  box-shadow: 0 0 10px var(--neon-pink);
+}
+
+button {
+  background: linear-gradient(45deg, var(--neon-purple), var(--neon-pink));
+  color: #fff;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  box-shadow: 0 0 15px var(--neon-pink);
+  transform: translateY(-2px);
+}
+
+/* ===== МИНИМАЛИСТИЧНЫЙ КИБЕРПАНК ПОДВАЛ ===== */
+
+footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(135deg, #050510 0%, #0a0a20 100%);
+  border-top: 1px solid var(--neon-blue);
+  box-shadow: 0 -5px 25px rgba(10, 255, 252, 0.15);
+  padding: 15px 20px;
+  text-align: center;
+  z-index: 1000;
+  margin-top: 50px;
+}
+
+/* Эффект частиц на фоне */
+footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(
+      circle at 20% 50%,
+      rgba(10, 255, 252, 0.1) 2px,
+      transparent 0
+    ),
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(255, 0, 255, 0.1) 1px,
+      transparent 0
+    ),
+    radial-gradient(
+      circle at 40% 80%,
+      rgba(138, 43, 226, 0.1) 3px,
+      transparent 0
+    );
+  background-size: 200px 200px, 150px 150px, 180px 180px;
+  animation: particleFloat 20s infinite linear;
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-100px) rotate(360deg);
+  }
+}
+
+/* Сканирующая линия */
+footer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--neon-pink),
+    var(--neon-blue),
+    var(--neon-pink),
+    transparent
+  );
+  animation: scanFooter 3s linear infinite;
+}
+
+@keyframes scanFooter {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+/* Стиль для текста копирайта */
+.cyber-copyright {
+  color: var(--neon-blue);
+  text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue),
+    0 0 30px var(--neon-blue);
+  font-family: "Courier New", monospace;
+  font-size: 0.9em;
+  letter-spacing: 2px;
+  position: relative;
+  display: inline-block;
+  padding: 8px 15px;
+  border: 1px solid transparent;
+  border-image: linear-gradient(45deg, var(--neon-blue), var(--neon-pink)) 1;
+  background: rgba(5, 5, 16, 0.7);
+  transition: all 0.3s ease;
+  margin: 0;
+}
+
+/* Эффект мигающего курсора */
+.cyber-copyright::after {
+  content: "_";
+  animation: blinkCursor 1s infinite;
+  color: var(--neon-pink);
+  margin-left: 5px;
+}
+
+@keyframes blinkCursor {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Эффект при наведении */
+.cyber-copyright:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(10, 255, 252, 0.3),
+    inset 0 0 20px rgba(10, 255, 252, 0.1);
+  text-shadow: 0 0 15px var(--neon-blue), 0 0 25px var(--neon-blue),
+    0 0 35px var(--neon-blue);
+}
+/* Адаптивность */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  nav a {
+    display: block;
+    margin: 5px 0;
+  }
+  body {
+    padding-bottom: 60px; /* Меньше отступ для мобильных */
+  }
+}
+/* КАРТОЧКИ - для галереи, хобби, проектов */
+.cyber-card {
+  background: linear-gradient(
+    135deg,
+    rgba(10, 10, 22, 0.8) 0%,
+    rgba(5, 5, 16, 0.9) 100%
+  );
+  border: 1px solid var(--neon-blue);
+  border-radius: 8px;
+  padding: 25px;
+  margin: 20px 0;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(10, 255, 252, 0.1);
+}
+
+.cyber-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(10, 255, 252, 0.1),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.cyber-card:hover::before {
+  left: 100%;
+}
+
+.cyber-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(10, 255, 252, 0.2);
+  border-color: var(--neon-pink);
+}
+
+.cyber-card-header {
+  color: var(--neon-blue);
+  text-shadow: var(--text-glow);
+  font-size: 1.3em;
+  margin-bottom: 15px;
+  border-bottom: 1px solid var(--neon-purple);
+  padding-bottom: 10px;
+}
+
+.cyber-card-body {
+  color: #e0e0e0;
+  line-height: 1.6;
+}
+
+/* КНОПКИ - для форм, ссылок, действий */
+.cyber-btn {
+  background: linear-gradient(45deg, var(--neon-purple), var(--neon-pink));
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 5px;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+
+.cyber-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.cyber-btn:hover::before {
+  left: 100%;
+}
+
+.cyber-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(255, 0, 255, 0.4);
+  background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
+}
+
+.cyber-btn:active {
+  transform: translateY(0);
+}
+
+/* Варианты кнопок */
+.cyber-btn-outline {
+  background: transparent;
+  border: 2px solid var(--neon-blue);
+  color: var(--neon-blue);
+}
+
+.cyber-btn-outline:hover {
+  background: var(--neon-blue);
+  color: var(--dark-bg);
+}
+
+.cyber-btn-small {
+  padding: 8px 15px;
+  font-size: 0.9em;
+}
+
+/* УВЕДОМЛЕНИЯ - для сообщений, статусов */
+.cyber-alert {
+  background: rgba(10, 10, 22, 0.9);
+  border: 1px solid;
+  border-radius: 5px;
+  padding: 15px 20px;
+  margin: 15px 0;
+  position: relative;
+  border-left: 4px solid;
+}
+
+.cyber-alert::before {
+  content: "⚠";
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: bold;
+}
+
+.cyber-alert-success {
+  border-color: #00ff00;
+  color: #00ff00;
+}
+
+.cyber-alert-warning {
+  border-color: #ffaa00;
+  color: #ffaa00;
+}
+
+.cyber-alert-error {
+  border-color: #ff0000;
+  color: #ff0000;
+}
+
+.cyber-alert-info {
+  border-color: var(--neon-blue);
+  color: var(--neon-blue);
+}
+
+/* БЕЙДЖИ - для навыков, тегов, статусов */
+.cyber-badge {
+  display: inline-block;
+  background: linear-gradient(45deg, var(--neon-purple), var(--neon-blue));
+  color: white;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 2px 5px;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.cyber-badge:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px var(--neon-blue);
+}
+
+.cyber-badge-outline {
+  background: transparent;
+  border-color: var(--neon-pink);
+  color: var(--neon-pink);
+}
+
+.cyber-badge-success {
+  background: linear-gradient(45deg, #00ff00, #00cc00);
+}
+
+/* ПАНЕЛИ - для группировки контента */
+.cyber-panel {
+  background: rgba(5, 5, 16, 0.8);
+  border: 1px solid var(--neon-purple);
+  border-radius: 8px;
+  margin: 20px 0;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(138, 43, 226, 0.2);
+}
+
+.cyber-panel-header {
+  background: linear-gradient(
+    135deg,
+    rgba(138, 43, 226, 0.3),
+    rgba(102, 126, 234, 0.3)
+  );
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--neon-purple);
+  color: var(--neon-blue);
+  text-shadow: var(--text-glow);
+  font-weight: bold;
+}
+
+.cyber-panel-body {
+  padding: 20px;
+  color: #e0e0e0;
+}
+
+/* FAQ - для страницы "Хобии" или отдельной страницы */
+.cyber-faq {
+  margin: 20px 0;
+}
+
+.cyber-faq-item {
+  background: rgba(10, 10, 22, 0.6);
+  border: 1px solid var(--neon-blue);
+  border-radius: 5px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.cyber-faq-item:hover {
+  border-color: var(--neon-pink);
+  box-shadow: 0 0 10px rgba(255, 0, 255, 0.3);
+}
+
+.cyber-faq-question {
+  background: rgba(5, 5, 16, 0.8);
+  padding: 15px 20px;
+  cursor: pointer;
+  color: var(--neon-blue);
+  font-weight: bold;
+  position: relative;
+  transition: all 0.3s ease;
+  margin: 0;
+  border: none;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.cyber-faq-question::after {
+  content: "▶";
+  position: absolute;
+  right: 20px;
+  transition: transform 0.3s ease;
+  color: var(--neon-pink);
+}
+
+.cyber-faq-question.active::after {
+  transform: rotate(90deg);
+  color: var(--neon-blue);
+}
+
+.cyber-faq-question:hover {
+  background: rgba(10, 255, 252, 0.1);
+  color: var(--neon-pink);
+}
+
+.cyber-faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+  color: #b8b8b8;
+  background: rgba(5, 5, 16, 0.5);
+  padding: 0 20px;
+}
+
+.cyber-faq-answer.active {
+  padding: 15px 20px;
+  max-height: 1000px;
+  border-top: 1px solid rgba(10, 255, 252, 0.2);
+}
+
+/* Стили для контента внутри ответов */
+.cyber-faq-answer ol,
+.cyber-faq-answer ul {
+  margin: 10px 0;
+  padding-left: 20px;
+}
+
+.cyber-faq-answer li {
+  margin-bottom: 8px;
+}
+
+.cyber-faq-answer strong {
+  color: var(--neon-blue);
+}
+
+.cyber-faq-answer p {
+  margin: 5px 0;
+  color: #e0e0e0;
+}
+/* ===== КИБЕРПАНК ЦИТАТЫ ===== */
+
+.cyber-quote {
+  background: linear-gradient(
+    135deg,
+    rgba(10, 10, 22, 0.8) 0%,
+    rgba(5, 5, 16, 0.9) 100%
+  );
+  border-left: 4px solid var(--neon-blue);
+  border-right: 1px solid var(--neon-purple);
+  margin: 25px 0;
+  padding: 25px 30px;
+  position: relative;
+  overflow: hidden;
+  font-style: italic;
+  box-shadow: 0 5px 20px rgba(10, 255, 252, 0.1);
+}
+
+.cyber-quote::before {
+  content: '"';
+  position: absolute;
+  top: 10px;
+  left: 15px;
+  font-size: 4em;
+  color: var(--neon-blue);
+  opacity: 0.3;
+  font-family: serif;
+  line-height: 1;
+}
+
+.cyber-quote::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(10, 255, 252, 0.05),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.cyber-quote:hover::after {
+  left: 100%;
+}
+
+.cyber-quote p {
+  margin: 0 0 15px 0;
+  color: #e0e0e0;
+  font-size: 1.1em;
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+}
+
+.cyber-quote footer {
+  text-align: right;
+  color: var(--neon-pink);
+  font-style: normal;
+  font-size: 0.9em;
+  position: relative;
+  z-index: 1;
+}
+
+.cyber-quote footer::before {
+  content: "— ";
+  color: var(--neon-blue);
+}
+
+/* Варианты цитат */
+.cyber-quote.success {
+  border-left-color: #00ff00;
+  box-shadow: 0 5px 20px rgba(0, 255, 0, 0.1);
+}
+
+.cyber-quote.success::before {
+  color: #00ff00;
+}
+
+.cyber-quote.warning {
+  border-left-color: #ffaa00;
+  box-shadow: 0 5px 20px rgba(255, 170, 0, 0.1);
+}
+
+.cyber-quote.warning::before {
+  color: #ffaa00;
+}
+
+.cyber-quote.error {
+  border-left-color: #ff0000;
+  box-shadow: 0 5px 20px rgba(255, 0, 0, 0.1);
+}
+
+.cyber-quote.error::before {
+  color: #ff0000;
+}
+
+/* Цитаты в карточках */
+.cyber-card .cyber-quote {
+  margin: 15px 0;
+  padding: 20px 25px;
+  background: rgba(5, 5, 16, 0.6);
+}
