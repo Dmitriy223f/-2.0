@@ -125,7 +125,6 @@ function addSoundEffects() {
       oscillator.start();
       oscillator.stop(audioContext.currentTime + duration);
     } catch (error) {
-      // Игнорируем ошибки если звуки не поддерживаются
     }
   }
 
